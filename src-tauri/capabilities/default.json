@@ -1,0 +1,11 @@
+{
+  "identifier": "desktop",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "autostart:default",
+    "notification:default"
+  ]
+}

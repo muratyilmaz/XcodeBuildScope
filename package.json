@@ -1,0 +1,36 @@
+{
+  "name": "buildscope",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "tauri": "tauri",
+    "setup": "bash setup.sh",
+    "bundle": "tauri build --bundles app && codesign --force --deep --sign - src-tauri/target/release/bundle/macos/Buildscope.app && codesign --verify --deep --strict src-tauri/target/release/bundle/macos/Buildscope.app"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.5",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-autostart": "^2.7.0",
+    "@tauri-apps/plugin-notification": "^2.8.1",
+    "echarts": "^6",
+    "lucide-react": "^0.554.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3",
+    "tailwindcss": "^4",
+    "tsx": "^4",
+    "typescript": "~5.9.3",
+    "vite": "^7"
+  }
+}

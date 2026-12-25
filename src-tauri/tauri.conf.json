@@ -1,0 +1,43 @@
+{
+  "productName": "Buildscope",
+  "version": "0.1.0",
+  "identifier": "local.buildscope.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Buildscope",
+        "width": 1380,
+        "height": 880,
+        "minWidth": 840,
+        "minHeight": 590
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": ["XCLogParser-LICENSE"],
+    "targets": [
+      "app"
+    ],
+    "externalBin": [
+      "binaries/xclogparser"
+    ],
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.icns"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "13.0"
+    }
+  }
+}
